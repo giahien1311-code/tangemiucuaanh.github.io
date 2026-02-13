@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Vũ Trụ - Tặng Bé Iu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-primary: #ff4d6d;
+            --pink-soft: #ff8fa3;
+            --red-love: #c9184a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050105;
+            color: white;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #2d0a1d 0%, #050105 100%);
+        }
+
+        /* Hiệu ứng trồi lên bất ngờ */
+        .pop-up-image {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            border: 3px solid white;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+            animation: popUpFloat 6s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes popUpFloat {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20vh) scale(1.2) rotate(20deg); opacity: 0; }
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s ease-out;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 143, 163, 0.4);
+            border-radius: 40px;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 77, 109, 0.2);
+            position: relative;
+        }
+
+        .cursive-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--pink-soft);
+            text-shadow: 0 0 15px rgba(255, 143, 163, 0.6);
+            line-height: 1.4;
+        }
+
+        .floating-icon {
+            position: absolute;
+            animation: heartFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.15); }
+        }
+
+        .gallery-item {
+            border: 6px solid white;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.08) rotate(2deg);
+            z-index: 20;
+        }
+
+        .moa-moa-text {
+            font-size: 5rem;
+            font-family: 'Dancing Script', cursive;
+            color: #ff4d6d;
+            animation: moaPulse 1s infinite;
+            display: inline-block;
+        }
+
+        @keyframes moaPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; text-shadow: 0 0 30px #ff4d6d; }
+        }
+
+        /* Lớp phủ Valentine kết thúc */
+        .valentine-footer {
+            background: linear-gradient(to top, #c9184a, transparent);
+            padding: 100px 20px 80px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container">
+        <canvas id="loveCanvas"></canvas>
+    </div>
+
+    <!-- Surprise Popping Images -->
+    <img src="IMG_3417.PNG" class="pop-up-image w-32 h-32 object-cover" style="left: 10%; animation-delay: 0s;">
+    <img src="IMG_4610.JPG" class="pop-up-image w-40 h-40 object-cover" style="left: 70%; animation-delay: 2s;">
+    <img src="IMG_3572.jpeg" class="pop-up-image w-28 h-28 object-cover" style="left: 40%; animation-delay: 4s;">
+    <img src="IMG_6630.PNG" class="pop-up-image w-36 h-36 object-cover" style="left: 85%; animation-delay: 1s;">
+
+    <main class="relative z-10">
+        <!-- Intro Section -->
+        <section class="h-screen flex flex-col items-center justify-center text-center px-4">
+            <div class="fade-in-section" style="transition-delay: 0.5s;">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 text-white">
+                    Happy <span class="text-pink-500">Valentine</span>
+                </h1>
+                <p class="text-pink-200 text-xl md:text-2xl animate-bounce">Cuộn để thấy tình yêu của ănggg ✨</p>
+            </div>
+        </section>
+
+        <!-- Message -->
+        <section class="container mx-auto px-4 py-20">
+            <div class="message-box fade-in-section">
+                <span class="floating-icon top-0 left-10 text-6xl">🧸</span>
+                <span class="floating-icon bottom-0 right-10 text-6xl" style="animation-delay: 1.5s;">🌹</span>
+                <span class="floating-icon top-20 right-20 text-4xl" style="animation-delay: 0.7s;">🍬</span>
+                
+                <p class="cursive-text mb-8">
+                    "bé iuuu của ănggg oiiii, ăng iu bé nhìu nhắm dù nnao ăng vẫn là của em moa moa, chụt chụt iuuu mai pí pì"
+                </p>
+                <div class="flex justify-center gap-4 text-5xl">
+                    <span>💋</span><span>💖</span><span>💋</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memories Gallery -->
+        <section class="container mx-auto px-4 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="gallery-item fade-in-section"><img src="IMG_3417.PNG" class="w-full h-96 object-cover"></div>
+                <div class="gallery-item fade-in-section">
+                    <video controls class="w-full h-96 object-cover bg-black">
+                        <source src="IMG_4578.MOV" type="video/mp4">
+                    </video>
+                </div>
+                <div class="gallery-item fade-in-section"><img src="IMG_4610.JPG" class="w-full h-96 object-cover"></div>
+                <div class="gallery-item fade-in-section"><img src="IMG_3572.jpeg" class="w-full h-96 object-cover"></div>
+                <div class="gallery-item fade-in-section"><img src="IMG_6630.PNG" class="w-full h-96 object-cover"></div>
+                <div class="gallery-item fade-in-section"><img src="IMG_6826.jpg" class="w-full h-96 object-cover"></div>
+            </div>
+        </section>
+
+        <!-- Ending Section (Đã gỡ QR) -->
+        <section class="valentine-footer fade-in-section">
+            <h2 class="text-4xl md:text-6xl font-bold mb-10 text-white">I LOVE YOU FOREVER</h2>
+            <div class="moa-moa-text mb-12">MOA MOA 💋</div>
+            
+            <p class="text-2xl text-pink-100 font-bold italic">Chúc Bé Iu một ngày Valentine thật ấm áp!</p>
+        </section>
+
+        <footer class="py-10 text-center opacity-40 text-sm">
+            Tình yêu này chỉ dành riêng cho em ❤️
+        </footer>
+    </main>
+
+    <script>
+        const canvas = document.getElementById('loveCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        let stars = [];
+        let meteors = [];
+        let heartPulse = 0;
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            
+            particles = [];
+            stars = [];
+            
+            for(let i=0; i<400; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 1.5,
+                    opacity: Math.random(),
+                    speed: 0.005 + Math.random() * 0.02
+                });
+            }
+
+            for(let i=0; i<1800; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.t = Math.random() * Math.PI * 2;
+                this.targetX = 16 * Math.pow(Math.sin(this.t), 3);
+                this.targetY = -(13 * Math.cos(this.t) - 5 * Math.cos(2 * this.t) - 2 * Math.cos(3 * this.t) - Math.cos(4 * this.t));
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speed = Math.random() * 0.04 + 0.02;
+                this.color = Math.random() > 0.4 ? '#ff4d6d' : (Math.random() > 0.5 ? '#ffffff' : '#ffb3c1');
+            }
+            update() {
+                const scale = (Math.min(width, height) / 50) * (1 + Math.sin(heartPulse) * 0.1);
+                const tx = width/2 + this.targetX * scale;
+                const ty = height/2.2 + this.targetY * scale;
+
+                this.x += (tx - this.x) * this.speed;
+                this.y += (ty - this.y) * this.speed;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function createMeteor() {
+            if (Math.random() < 0.1) {
+                meteors.push({
+                    x: Math.random() * width * 1.5,
+                    y: -100,
+                    len: Math.random() * 150 + 80,
+                    speed: Math.random() * 12 + 8,
+                    opacity: 1,
+                    color: Math.random() > 0.5 ? '#ff8fa3' : '#ffffff'
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            heartPulse += 0.05;
+
+            stars.forEach(s => {
+                ctx.fillStyle = `rgba(255, 255, 255, ${s.opacity})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+                s.opacity += s.speed;
+                if(s.opacity > 1 || s.opacity < 0.2) s.speed = -s.speed;
+            });
+
+            createMeteor();
+            meteors.forEach((m, i) => {
+                ctx.strokeStyle = m.color;
+                ctx.globalAlpha = m.opacity;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(m.x, m.y);
+                ctx.lineTo(m.x - m.len, m.y + m.len);
+                ctx.stroke();
+                
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = m.color;
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                m.x -= m.speed;
+                m.y += m.speed;
+                m.opacity -= 0.01;
+                if(m.opacity <= 0) meteors.splice(i, 1);
+            });
+            ctx.globalAlpha = 1;
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        window.onload = () => {
+            init();
+            animate();
+            document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+        };
+
+        window.onresize = init;
+    </script>
+</body>
+</html>
